@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Your Vote - E-Voting</title>
+  <!-- CSS Sheet ka Link -->
+  <link rel="stylesheet" href="castvote.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- 20% Sidebar Navigation -->
+    <nav class="sidebar-nav">
+      <div class="nav-top">
+        <h2>E-Voting</h2>
+        <ul>
+          <li><a href="http://127.0.0.1:5500/voting.html">Dashboard</a></li>
+          <li><a href="http://127.0.0.1:5500/castvote.html" class="active">Cast Vote</a></li>
+          <li><a href="http://127.0.0.1:5500/candidate.html">Candidates</a></li>
+          <li><a href="http://127.0.0.1:5500/liveresult.html">Live Results</a></li>
+        </ul>
+      </div>
+      <div class="logout-container">
+        <a href="http://127.0.0.1:5500/index.html" class="logout-btn">Logout</a>
+      </div>
+    </nav>
+
+    <!-- 80% Main Content Area -->
+    <main class="voting-section">
+      <div class="header-area">
+        <h1>Confirm Your Vote</h1>
+        <p>Baraye meherbani neeche di gayi maloomat ko achi tarah check karlein.</p>
+      </div>
+
+      <!-- Cast Vote Container Box -->
+      <div class="cast-vote-container">
+        
+        <!-- Left Section: Dynamic Card (Iska text JavaScript change karegi) -->
+        <div class="selected-party-preview">
+          <span class="status-badge">Selected</span>
+          
+          <div id="partyTheme" class="party-logo-placeholder">
+            <h2 id="partyShort">---</h2>
+          </div>
+          
+          <div class="preview-details">
+            <h3 id="partyFull">Loading...</h3>
+            <p class="symbol-text">Nishan: <strong id="partySymbol">---</strong></p>
+            <p class="candidate-name">Candidate: <strong id="candidateName">---</strong></p>
+          </div>
+        </div>
+
+        <!-- Right Section: Verification Form -->
+        <div class="verification-box">
+          <h3>Biometric / Identity Verification</h3>
+          <p>Vote lock karne ke liye neeche apna 13-digit CNIC number darj karein.</p>
+          
+          <form class="vote-submission-form" onsubmit="submitVote(event)">
+            <div class="input-group">
+              <label for="cnic">CNIC Number</label>
+              <input type="text" id="cnic" placeholder="xxxxx-xxxxxxx-x" required maxlength="15">
+            </div>
+
+            <div class="biometric-placeholder">
+              <div class="fingerprint-icon">☝️</div>
+              <span>Fingerprint Scanner Connected</span>
+            </div>
+
+            <div class="form-actions">
+              <a href="http://127.0.0.1:5500/index.html" class="btn-cancel">Back</a>
+              <button type="submit" class="btn-confirm-vote">Cast Vote Securely</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Dynamic Logic JavaScript -->
+  <script>
+    window.onload = function() {
+      // Memory se data parhna
+      const shortName = localStorage.getItem("selectedPartyShort");
+      const fullName = localStorage.getItem("selectedPartyFull");
+      const symbol = localStorage.getItem("selectedPartySymbol");
+      const candidate = localStorage.getItem("selectedCandidate");
+      const themeClass = localStorage.getItem("selectedTheme");
+
+      // Agar data na ho to Dashboard par wapas bhejna
+      if (!shortName) {
+        alert("Pehle dashboard se kisi party ke button par click karein!");
+        window.location.href = "index.html";
+        return;
+      }
+
+      // UI update karna
+      document.getElementById("partyShort").innerText = shortName;
+      document.getElementById("partyFull").innerText = fullName;
+      document.getElementById("partySymbol").innerText = symbol;
+      document.getElementById("candidateName").innerText = candidate;
+      
+      // Theme lagana (PTI Green, PMLN Blue, PPP Red)
+      document.getElementById("partyTheme").className = "party-logo-placeholder " + themeClass;
+    };
+
+    function submitVote(event) {
+      event.preventDefault();
+      const party = localStorage.getItem("selectedPartyShort");
+      alert("Mubarak ho! Aapka vote successfully " + party + " ko cast ho chuka hai.");
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="register.css">
+    <title>E-Voting/Registration</title>
+</head>
+<body>
+    <img src="Without.png" alt="">
+    <h1>E-Voting System</h1> <hr>
+    <form action="../api/register.php" method="post" enctype="multipart/form-data">
+    <div class="container">
+    
+        
+        <h2>Signup</h2>
+        <p>
+            First Name:  <br>
+            <input type="text" name=" Name" placeholder="Enter the Name">
+        </p>
+        <p>
+            Father Name:  <br>
+            <input type="text" name=" Father" placeholder="Father Name">
+
+        </p>
+        <p>
+           CNIC: <br>
+            <input type="number" name="CNIC" placeholder="Enter the CNIC">
+        </p>
+        <p>
+            Phone Number: <br>
+            <input type="number" name=" Number" placeholder="Enter the Phone Number">
+
+        </p>
+        <p>
+            Email: <br>
+            <input type="email"name="Email" placeholder="Enter the Email">
+
+        </p>
+        <p>
+           D.O.B: <br>
+            <input type="date"  name="DOB" placeholder="Enter the D.O.B.">
+
+        </p>
+        <p>
+            Password: <br>
+            <input type="password" name="Password" placeholder="Enter the Password">
+        </p>
+        <p>
+            Confirm Password: <br>
+            <input type="password" name="cpassword" placeholder="Confirm Password">
+        </p>
+
+        <div id="photo">
+            <input type="file" name=" ID-photo" placeholder="Choose file for ID" >
+        </div> <br><br>
+        <div id="role">
+        
+        <select name="role" id="dropbox">
+            <option value="1">Select your role</option>
+            <option value="2">Vote</option>
+            <option value="3">Group</option>
+        </select> 
+    </div><br><br>
+    <a href="http://http://127.0.0.1:5500/LogIn.html" target="_blank">Already user? Login</a>
+    <button id="Signup" type="submit">Signup</button>
+
+    </a>
+
+        
+      
+            
+        <div id="a">
+
+        Already user? <a href="http://127.0.0.1:5500/LogIn.html" target="_blank">Login</a>
+    </div>
+        
+    </form>
+</div>
+    
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="login.css">
+    <title>Online E-Voting System/Login</title>
+</head>
+<body>
+    <img src="Without.png" alt="">
+
+    <h1>Online Voting System</h1> <hr>
+    <form action="api/Login.php" method="post">
+
+    <div class="container">
+        <h2>LogIN</h2>
+        <p>
+           <b> CNIC: </b><br>
+            <input type="number" id="number" name="CNIC" placeholder="Enter The CNIC">
+
+
+        </p> 
+        <p>
+           <b> Passward:</b> <br>
+            <input type="password" id="Passward" name="Password" placeholder="Enter the Passward">
+        
+             <br> <br>
+            <select name="role" id="dropbox">
+                <option value="1">Select your role</option>
+                <option value="2">Vote</option>
+                <option value="3">Group</option>
+            </select> <br><br> <br>
+        
+   <a href="http://127.0.0.1:5500/voting.html"><button id="Login" type="submit">Login</button></a>
+        
+        <br> <br>
+        <div id="container2">
+        New User? <a href="http://127.0.0.1:5500/register.html" target="_blank">Register Now</a> 
+    </div>
+    </form>
+</div>
+</div>
+    
+</body>
+</html>

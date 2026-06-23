@@ -1,0 +1,42 @@
+*{box-sizing: border-box;
+ 
+}
+body{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color:  rgb(173, 177, 177);
+    text-align: center;
+}
+.container{
+    background-color: rgb(184, 171, 156);
+    margin:50px 300px 0px 300px;
+    padding: 5px;
+    border-radius: 4px;
+
+}
+input[type="number"],input[type="password"]{
+    width: 55%;
+    padding: 8px;
+}
+select{
+    text-align: center;
+    padding: 8px;
+    position: absolute;
+    width: 30%;
+    left: 35%;
+    
+}
+
+
+button{
+    font-size: larger;
+    width: 60%;
+    background-color: rgba(210, 218, 218, 0.925) ;
+    border-radius: 4px;
+    padding: 8px;
+    cursor: pointer;
+    border: 1px solid #997f7f;
+}
+button:hover{
+    background-color: #a09797;
+
+}

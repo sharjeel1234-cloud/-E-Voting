@@ -1,0 +1,191 @@
+/* Global Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f3f4f6;
+  height: 100vh;
+}
+
+/* Main Layout Setup (20% / 80%) */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 20% 80%; /* 20% Left Nav, 80% Right Content */
+  height: 100vh;
+  width: 100%;
+}
+
+/* ====================================
+   1. LEFT SIDEBAR NAVIGATION (20%)
+   ==================================== */
+.sidebar-nav {
+  background-color: #1e293b; /* Premium Dark Blue Slate */
+  color: #f8fafc;
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Element ko top aur bottom par push karega */
+  height: 100%;
+  border-right: 1px solid #334155;
+}
+
+.sidebar-nav h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 35px;
+  text-align: center;
+  color: #38bdf8; /* Light Blue Accent */
+  letter-spacing: 1px;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+}
+
+.sidebar-nav li {
+  margin-bottom: 12px;
+}
+
+.sidebar-nav a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+/* Active & Hover States */
+.sidebar-nav a:hover, 
+.sidebar-nav a.active {
+  background-color: #334155;
+  color: #ffffff;
+  padding-left: 20px; /* Slight slide effect */
+}
+
+/* Logout Container & Button */
+.logout-container {
+  border-top: 1px solid #334155;
+  padding-top: 20px;
+}
+
+.logout-btn {
+  display: block;
+  background-color: #ef4444; /* Eye-catching Soft Red */
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #dc2626;
+}
+
+/* ====================================
+   2. RIGHT VOTING SECTION (80%)
+   ==================================== */
+.voting-section {
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.header-area {
+  margin-bottom: 40px;
+}
+
+.header-area h1 {
+  color: #0f172a;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.header-area p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+/* Parties Cards Layout Grid */
+.parties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive Grid */
+  gap: 25px;
+}
+
+/* Individual Party Card */
+.party-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 250px;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid #e2e8f0;
+}
+
+.party-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Badges for identification */
+.party-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pti-card .party-badge { background-color: #e6f7ed; color: #15803d; }
+.pmln-card .party-badge { background-color: #eff6ff; color: #1d4ed8; }
+.ppp-card .party-badge { background-color: #fef2f2; color: #b91c1c; }
+
+.party-info h3 {
+  color: #1e293b;
+  font-size: 20px;
+  margin-bottom: 10px;
+  max-width: 80%; /* Badge se overlap na ho */
+}
+
+.party-info .symbol {
+  color: #64748b;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Vote Buttons styling */
+.vote-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+/* Specific Party Colors for Buttons */
+.pti-btn { background-color: #16a34a; color: white; }
+.pti-btn:hover { background-color: #15803d; }
+
+.pmln-btn { background-color: #2563eb; color: white; }
+.pmln-btn:hover { background-color: #1d4ed8; }
+
+.ppp-btn { background-color: #dc2626; color: white; }
+.ppp-btn:hover { background-color: #b91c1c; }

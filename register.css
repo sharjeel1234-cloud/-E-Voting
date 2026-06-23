@@ -1,0 +1,90 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: rgb(173, 177, 177);
+    font-size: 17px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Image ko background mein bhejne ke liye tabdeeli */
+img {
+    background-color: #121d19;
+    position: fixed; /* absolute se fixed behtar hai taake screen par fix rahe */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;  /* Poori screen ki height cover karega */
+    object-fit: cover; /* Image khrab ya stretch nahi hogi */
+    z-index: -1;    /* Yeh image ko sab se peeche bhej dega */
+}
+
+/* Form ko image ke upar laane ke liye relative aur z-index diya */
+.container {
+    position: relative;
+    top: 30%;           /* Screen ke vertical center mein lane ke liye */
+    z-index: 1;        /* Yeh form ko image ke upar le aayega */
+    margin: 50px auto; /* Left/Right margin auto kiya taake har screen par center rahe */
+    background-color: rgba(65, 65, 65, 0.9); /* thoda transparent kiya taake background thoda nazar aaye */
+    padding: 20px;     /* Padding thodi barhai taake form کھلا کھلا lage */
+    border-radius: 8px;
+    max-width: 700px;  /* Fixed margin se behtar hai max-width use karna responsive design ke liye */
+}
+
+h1, h2 {
+    text-decoration: rgb(0, 0, 0);
+    text-align: center;
+    font-size: 50px;
+    font-family: cursive;
+    margin-top: 10px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #0a0a0a;
+    margin-bottom: 15px; /* Inputs ke darmiyan gap ke liye */
+}
+
+button {
+    font-size: larger;
+    width: 100%;
+    background-color: rgba(210, 218, 218, 0.925);
+    border-radius: 4px;
+    padding: 10px;
+    cursor: pointer;
+    border: 1px solid #997f7f;
+    transition: 0.3s; /* Hover effect ko smooth karne ke liye */
+}
+
+button:hover {
+    background-color: #5a5252;
+    color: white;
+}
+
+#photo {
+    border: 2px #c28383;
+    text-align: center;
+}
+
+/* Select element se absolute hata diya kyunki absolute lagane se layout kharab ho raha tha */
+select {
+    text-align: center;
+    padding: 10px;
+    width: 100%;       /* Isko bhi baqi inputs ki tarah full width kar diya */
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+}
+
+#a {
+    text-align: center;
+}

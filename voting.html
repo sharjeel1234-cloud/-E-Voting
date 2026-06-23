@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="votingpage.css">
+    <title>Voting</title>
+</head>
+<body>
+    <div class="dashboard-container">
+  
+  <nav class="sidebar-nav">
+    <div class="nav-top">
+      <h2>E-Voting</h2>
+      <ul>
+        <li><a href="http://127.0.0.1:5500/voting.html" class="active">Dashboard</a></li>
+        <li><a href="http://127.0.0.1:5500/castvote.html">Cast Vote</a></li>
+        <li><a href="http://127.0.0.1:5500/candidate.html">Candidates</a></li>
+        <li><a href="http://127.0.0.1:5500/liveresult.html">Live Results</a></li>
+      </ul>
+    </div>
+
+    <div class="logout-container">
+      <a href="http://127.0.0.1:5500/index.html" class="logout-btn">Logout</a>
+    </div>
+  </nav>
+
+  <main class="voting-section">
+    <div class="header-area">
+      <h1>General Elections 2026</h1>
+      <p>Apna qeemti vote dalne ke liye apni pasandida party ke 'Vote Now' button par click karein.</p>
+    </div>
+
+    <div class="parties-grid">
+      
+      <div class="party-card pti-card">
+        <div class="party-badge">PTI</div>
+        <div class="party-info">
+          <h3>Pakistan Tehreek-e-Insaf 🏏</h3>
+          <p class="symbol">Election Symbol: Bat (Balla)</p>
+        </div>
+        <button class="vote-btn pti-btn" onclick="selectParty('PTI', 'Pakistan Tehreek-e-Insaf', 'Bat (Balla)', 'Imran Khan', 'pti-theme')">Vote Now</button>
+      </div>
+
+      <div class="party-card pmln-card">
+        <div class="party-badge">PML-N</div>
+        <div class="party-info">
+          <h3>Pakistan Muslim League (N) 🦁</h3>
+          <p class="symbol">Election Symbol: Lion (Sher)</p>
+        </div>
+        <button class="vote-btn pmln-btn" onclick="selectParty('PML-N', 'Pakistan Muslim League (N)', 'Lion (Sher)', 'Nawaz Sharif', 'pmln-theme')">Vote Now</button>
+      </div>
+
+      <div class="party-card ppp-card">
+        <div class="party-badge">PPP</div>
+        <div class="party-info">
+          <h3>Pakistan Peoples Party 🏹</h3>
+          <p class="symbol">Election Symbol: Arrow (Teer)</p>
+        </div>
+        <button class="vote-btn ppp-btn" onclick="selectParty('PPP', 'Pakistan Peoples Party', 'Arrow (Teer)', 'Bilawal Bhutto', 'ppp-theme')">Vote Now</button>
+      </div>
+
+    </div>
+  </main>
+
+</div>  
+
+<script>
+  function selectParty(shortName, fullName, symbol, candidate, themeClass) {
+    // Purana data saaf karna
+    localStorage.clear();
+
+    // Naya clicked data save karna
+    localStorage.setItem("selectedPartyShort", shortName);
+    localStorage.setItem("selectedPartyFull", fullName);
+    localStorage.setItem("selectedPartySymbol", symbol);
+    localStorage.setItem("selectedCandidate", candidate);
+    localStorage.setItem("selectedTheme", themeClass);
+
+    // Data save karne ke BAAD agle page par bhejna
+    window.location.href = "castvote.html"; 
+  }
+</script>
+</body>
+</html>

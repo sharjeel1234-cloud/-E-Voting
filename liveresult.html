@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="votingpage.css">
+    <title>Live Election Results</title>
+</head>
+<body>
+    <div class="dashboard-container">
+  
+        <!-- 20% Sidebar Navigation -->
+        <nav class="sidebar-nav">
+            <div class="nav-top">
+                <h2>E-Voting</h2>
+                <ul>
+                    <li><a href="http://127.0.0.1:5500/voting.html">Dashboard</a></li>
+                    <li><a href="http://127.0.0.1:5500/castvote.html">Cast Vote</a></li>
+                    <li><a href="http://127.0.0.1:5500/candidate.html">Candidates</a></li>
+                    <li><a href="http://127.0.0.1:5500/liveresult.html" class="active">Live Results</a></li>
+                </ul>
+            </div>
+            <div class="logout-container">
+                <a href="http://127.0.0.1:5500/index.html" class="logout-btn">Logout</a>
+            </div>
+        </nav>
+
+        <!-- 80% Main Content Area -->
+        <main class="voting-section">
+            <div class="header-area" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1>Live Results Tracker</h1>
+                    <p>Waqt-ba-waqt updates hone wale aidad-o-shumar.</p>
+                </div>
+                <span style="background: #ef4444; color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; animation: pulse 1.5s infinite;">● LIVE COUNTING</span>
+            </div>
+
+            <!-- Stats Grid Box -->
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+                <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); text-align: center;">
+                    <h4 style="color: #64748b; font-size: 14px; margin-bottom: 5px;">Total Registered Voters</h4>
+                    <h2 style="color: #0f172a; font-size: 24px;">128,601,000</h2>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); text-align: center;">
+                    <h4 style="color: #64748b; font-size: 14px; margin-bottom: 5px;">Votes Polled (Turnout)</h4>
+                    <h2 style="color: #2563eb; font-size: 24px;">54.2%</h2>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); text-align: center;">
+                    <h4 style="color: #64748b; font-size: 14px; margin-bottom: 5px;">Secure Nodes Connected</h4>
+                    <h2 style="color: #10b981; font-size: 24px;">100% Secure</h2>
+                </div>
+            </div>
+
+            <!-- Results Bars -->
+            <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
+                <h3 style="margin-bottom: 25px; color: #1e293b;">Party-wise Vote Share</h3>
+
+                <!-- PTI Progress Bar -->
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: 600; font-size: 14px;">
+                        <span>Pakistan Tehreek-e-Insaf (PTI)</span>
+                        <span>48% (142 Seats)</span>
+                    </div>
+                    <div style="background: #e2e8f0; height: 16px; border-radius: 10px; overflow: hidden;">
+                        <div style="background: #16a34a; width: 48%; height: 100%; border-radius: 10px;"></div>
+                    </div>
+                </div>
+
+                <!-- PMLN Progress Bar -->
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: 600; font-size: 14px;">
+                        <span>Pakistan Muslim League (N) (PML-N)</span>
+                        <span>32% (85 Seats)</span>
+                    </div>
+                    <div style="background: #e2e8f0; height: 16px; border-radius: 10px; overflow: hidden;">
+                        <div style="background: #2563eb; width: 32%; height: 100%; border-radius: 10px;"></div>
+                    </div>
+                </div>
+
+                <!-- PPP Progress Bar -->
+                <div style="margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: 600; font-size: 14px;">
+                        <span>Pakistan Peoples Party (PPP)</span>
+                        <span>20% (45 Seats)</span>
+                    </div>
+                    <div style="background: #e2e8f0; height: 16px; border-radius: 10px; overflow: hidden;">
+                        <div style="background: #dc2626; width: 20%; height: 100%; border-radius: 10px;"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Live text blink pulse animation -->
+    <style>
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+    </style>
+</body>
+</html>
